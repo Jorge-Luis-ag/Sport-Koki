@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- evita que el modo oscuro del navegador cambie los colores de la pagina -->
+    <meta name="color-scheme" content="dark">
+    <meta name="darkreader-lock">
+    <meta name="description" content="Tienda deportiva de camisetas de futbol. Mira nuestro catalogo y encuentra tu camiseta favorita">
+    <title>SK - Tienda Deportiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="barra">
+            <a href="#inicio">
+                <img src="assets/img/logo.png" alt="Logo de la tienda SK" class="logo">
+            </a>
+
+            <!-- boton de tres rayas para abrir el menu -->
+            <button id="btn-menu" class="btn-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <nav id="menu" class="menu">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#catalogo">Catalogo</a></li>
+                <li><a href="#carrito">Carrito</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECCION 1: INICIO -->
+        <section id="inicio" class="inicio">
+
+            <div class="bienvenida">
+                <h1>Bienvenido</h1>
+                <p>A tu segundo hogar</p>
+            </div>
+
+            <div class="pregunta">
+                <h2>Que sale pa´ hoy?</h2>
+            </div>
+
+            <div class="catalogo-hoy">
+                <h3><span class="flecha">&rarr;</span> Nuestro catalogo de hoy:</h3>
+
+                <div class="tarjetas">
+                    <article class="tarjeta">
+                        <img src="assets/img/eclipse.png" alt="Camiseta Eclipse negra con rojo">
+                        <h4>Eclipse</h4>
+                    </article>
+
+                    <article class="tarjeta">
+                        <img src="assets/img/forest.png" alt="Camiseta Forest crema con verde">
+                        <h4>Forest</h4>
+                    </article>
+
+                    <article class="tarjeta">
+                        <img src="assets/img/phantom.png" alt="Camiseta Phantom blanca con negro">
+                        <h4>Phantom</h4>
+                    </article>
+                </div>
+            </div>
+
+            <a href="#catalogo" class="boton">Ver catalogo</a>
+        </section>
+
+        <!-- las demas secciones van aqui -->
+    </main>
+
+    <!-- BARRA DE ABAJO -->
+    <nav class="barra-abajo">
+        <a href="#inicio"><img src="assets/img/icono-inicio.png" alt="Inicio"></a>
+        <a href="#catalogo"><img src="assets/img/icono-catalogo.png" alt="Catalogo"></a>
+        <a href="#carrito"><img src="assets/img/icono-carrito.png" alt="Carrito"></a>
+        <a href="#contacto"><img src="assets/img/icono-perfil.png" alt="Contacto"></a>
+    </nav>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
