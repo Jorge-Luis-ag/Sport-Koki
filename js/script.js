@@ -73,3 +73,97 @@ document.addEventListener("keydown", function (evento) {
         cerrarDetalle();
     }
 });
+
+
+// ===================================
+// 3. CARRITO DE COMPRAS
+// ===================================
+const botonesAgregar = document.querySelectorAll(".btn-agregar");
+const listaCarrito = document.getElementById("lista-carrito");
+const textoTotal = document.getElementById("total");
+const btnListo = document.getElementById("btn-listo");
+const mensajeCarrito = document.getElementById("mensaje-carrito");
+
+// aqui se guardan las camisetas que el usuario agrega
+let carrito = [];
+
+// agrega una camiseta al carrito
+function agregarAlCarrito(nombre, precio, imagen) {
+    let producto = {
+        nombre: nombre,
+        precio: precio,
+        imagen: imagen
+    };
+    carrito.push(producto);
+    mostrarCarrito();
+}
+
+// quita una camiseta del carrito segun su posicion
+function quitarDelCarrito(posicion) {
+    carrito.splice(posicion, 1);
+    mostrarCarrito();
+}
+
+// dibuja las camisetas del carrito en la pagina y calcula el total
+function mostrarCarrito() {
+    listaCarrito.innerHTML = "";
+    mensajeCarrito.textContent = "";
+
+    if (carrito.length == 0) {
+        listaCarrito.innerHTML = '<p class="carrito-vacio">Tu carrito esta vacio</p>';
+    }
+
+    let total = 0;
+
+    for (let i = 0; i < carrito.length; i++) {
+        total = total + carrito[i].precio;
+
+        listaCarrito.innerHTML +=
+            '<div class="item-carrito">' +
+                '<img src="' + carrito[i].imagen + '" alt="Camiseta ' + carrito[i].nombre + '">' +
+                '<div class="item-info">' +
+                    '<h3>' + carrito[i].nombre + '</h3>' +
+                    '<p>$' + carrito[i].precio.toLocaleString("es-CO") + '</p>' +
+                '</div>' +
+                '<button class="btn-quitar" data-posicion="' + i + '">&times;</button>' +
+            '</div>';
+    }
+
+    textoTotal.textContent = "$" + total.toLocaleString("es-CO");
+
+    // como los botones de quitar se crean nuevos, hay que darles el evento otra vez
+    const botonesQuitar = document.querySelectorAll(".btn-quitar");
+    for (let i = 0; i < botonesQuitar.length; i++) {
+        botonesQuitar[i].addEventListener("click", function () {
+            let posicion = botonesQuitar[i].getAttribute("data-posicion");
+            quitarDelCarrito(posicion);
+        });
+    }
+}
+
+// cada boton "+ agregalo" toma los datos de su camiseta
+for (let i = 0; i < botonesAgregar.length; i++) {
+    botonesAgregar[i].addEventListener("click", function () {
+        let caja = botonesAgregar[i].parentElement.parentElement; // la caja del detalle
+        let nombre = caja.querySelector("h3").textContent;
+        let imagen = caja.querySelector("img").getAttribute("src");
+        let precio = 50000;
+
+        agregarAlCarrito(nombre, precio, imagen);
+
+        // el boton avisa que si se agrego
+        botonesAgregar[i].innerHTML = "¡Agregado!";
+        setTimeout(function () {
+            botonesAgregar[i].innerHTML = "<span>+</span> Agregalo";
+        }, 1500);
+    });
+}
+
+// boton "listo pa'?"
+btnListo.addEventListener("click", function () {
+    if (carrito.length == 0) {
+        mensajeCarrito.textContent = "Primero agrega al menos una camiseta";
+    } else {
+        mensajeCarrito.textContent = "Llevas " + carrito.length + " camiseta(s). Escribenos en contacto para confirmar tu pedido";
+    }
+});
