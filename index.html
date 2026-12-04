@@ -152,6 +152,81 @@
             <p class="texto-final">El carrito esta potente</p>
         </section>
 
+        <!-- SECCION 4: PERFIL Y CONTACTO -->
+        <section id="contacto" class="perfil">
+            <h2 class="titulo-seccion">Tu perfil:</h2>
+
+            <form id="formulario" class="formulario" novalidate>
+
+                <div class="perfil-arriba">
+                    <img src="assets/img/perfil-carta.png" alt="Carta de jugador del perfil" class="carta">
+
+                    <div class="perfil-datos">
+                        <label for="nombre" class="oculto">Nombre</label>
+                        <input type="text" id="nombre" class="input-nombre" placeholder="Nombre">
+                        <small id="error-nombre" class="error"></small>
+
+                        <label for="correo" class="oculto">Correo</label>
+                        <input type="email" id="correo" class="input-correo" placeholder="correo">
+                        <small id="error-correo" class="error"></small>
+                    </div>
+                </div>
+
+                <div class="opcion">
+                    <img src="assets/img/icono-carrito.png" alt="">
+                    <div class="opcion-contenido">
+                        <h3>Mis pedidos</h3>
+                        <p id="resumen-pedido">No tienes camisetas en el carrito</p>
+                    </div>
+                </div>
+
+                <div class="opcion">
+                    <img src="assets/img/icono-direccion.png" alt="">
+                    <div class="opcion-contenido">
+                        <label for="direccion"><h3>Mis direcciones</h3></label>
+                        <input type="text" id="direccion" placeholder="Ej: Calle 10 # 5-20, Ocaña">
+                        <small id="error-direccion" class="error"></small>
+                    </div>
+                </div>
+
+                <div class="opcion">
+                    <img src="assets/img/icono-pago.png" alt="">
+                    <div class="opcion-contenido">
+                        <label for="pago"><h3>Metodos de pago</h3></label>
+                        <select id="pago">
+                            <option value="">Selecciona uno</option>
+                            <option value="efectivo">Efectivo contra entrega</option>
+                            <option value="nequi">Nequi</option>
+                            <option value="transferencia">Transferencia bancaria</option>
+                        </select>
+                        <small id="error-pago" class="error"></small>
+                    </div>
+                </div>
+
+                <div class="opcion">
+                    <img src="assets/img/icono-notificacion.png" alt="">
+                    <div class="opcion-contenido">
+                        <h3>Notificaciones</h3>
+                        <label class="check">
+                            <input type="checkbox" id="notificaciones">
+                            Quiero recibir las camisetas nuevas
+                        </label>
+                    </div>
+                </div>
+
+                <div class="opcion">
+                    <img src="assets/img/icono-ayuda.png" alt="">
+                    <div class="opcion-contenido">
+                        <label for="mensaje"><h3>Ayuda/contacto</h3></label>
+                        <textarea id="mensaje" rows="3" placeholder="Escribenos tu duda o comentario (opcional)"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="boton btn-guardar">Guardar datos</button>
+                <p id="mensaje-formulario" class="mensaje-formulario"></p>
+            </form>
+        </section>
+
         <!-- DETALLES DE CADA CAMISETA (escondidos, el javascript los muestra) -->
         <!-- 2.1 Eclipse -->
         <div id="detalle-eclipse" class="detalle">

@@ -131,6 +131,18 @@ function mostrarCarrito() {
 
     textoTotal.textContent = "$" + total.toLocaleString("es-CO");
 
+    // tambien se actualiza "mis pedidos" en el perfil
+    const resumenPedido = document.getElementById("resumen-pedido");
+    if (carrito.length == 0) {
+        resumenPedido.textContent = "No tienes camisetas en el carrito";
+    } else {
+        let nombres = [];
+        for (let i = 0; i < carrito.length; i++) {
+            nombres.push(carrito[i].nombre);
+        }
+        resumenPedido.textContent = nombres.join(", ") + " - Total: $" + total.toLocaleString("es-CO");
+    }
+
     // como los botones de quitar se crean nuevos, hay que darles el evento otra vez
     const botonesQuitar = document.querySelectorAll(".btn-quitar");
     for (let i = 0; i < botonesQuitar.length; i++) {
@@ -164,6 +176,107 @@ btnListo.addEventListener("click", function () {
     if (carrito.length == 0) {
         mensajeCarrito.textContent = "Primero agrega al menos una camiseta";
     } else {
-        mensajeCarrito.textContent = "Llevas " + carrito.length + " camiseta(s). Escribenos en contacto para confirmar tu pedido";
+        mensajeCarrito.textContent = "Llevas " + carrito.length + " camiseta(s). Completa tus datos para el pedido";
+        // lleva al usuario a la seccion del perfil
+        window.location.href = "#contacto";
     }
 });
+
+
+// ===================================
+// 4. VALIDAR EL FORMULARIO DEL PERFIL
+// ===================================
+const formulario = document.getElementById("formulario");
+const inputNombre = document.getElementById("nombre");
+const inputCorreo = document.getElementById("correo");
+const inputDireccion = document.getElementById("direccion");
+const selectPago = document.getElementById("pago");
+const checkNotificaciones = document.getElementById("notificaciones");
+const mensajeFormulario = document.getElementById("mensaje-formulario");
+
+// pone el mensaje de error debajo del campo y lo marca en rojo
+function mostrarError(campo, idError, texto) {
+    document.getElementById(idError).textContent = texto;
+    campo.classList.add("campo-mal");
+}
+
+// borra el error de un campo
+function quitarError(campo, idError) {
+    document.getElementById(idError).textContent = "";
+    campo.classList.remove("campo-mal");
+}
+
+// revisa que el correo tenga forma de correo (algo@algo.algo)
+function correoValido(correo) {
+    let patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return patron.test(correo);
+}
+
+function validarFormulario(evento) {
+    evento.preventDefault(); // para que la pagina no se recargue
+
+    let todoBien = true;
+    let nombre = inputNombre.value.trim();
+    let correo = inputCorreo.value.trim();
+    let direccion = inputDireccion.value.trim();
+
+    // nombre
+    if (nombre == "") {
+        mostrarError(inputNombre, "error-nombre", "Escribe tu nombre");
+        todoBien = false;
+    } else if (nombre.length < 3) {
+        mostrarError(inputNombre, "error-nombre", "El nombre debe tener minimo 3 letras");
+        todoBien = false;
+    } else {
+        quitarError(inputNombre, "error-nombre");
+    }
+
+    // correo
+    if (correo == "") {
+        mostrarError(inputCorreo, "error-correo", "Escribe tu correo");
+        todoBien = false;
+    } else if (correoValido(correo) == false) {
+        mostrarError(inputCorreo, "error-correo", "El correo no es valido");
+        todoBien = false;
+    } else {
+        quitarError(inputCorreo, "error-correo");
+    }
+
+    // direccion
+    if (direccion.length < 5) {
+        mostrarError(inputDireccion, "error-direccion", "Escribe una direccion valida");
+        todoBien = false;
+    } else {
+        quitarError(inputDireccion, "error-direccion");
+    }
+
+    // metodo de pago
+    if (selectPago.value == "") {
+        mostrarError(selectPago, "error-pago", "Selecciona un metodo de pago");
+        todoBien = false;
+    } else {
+        quitarError(selectPago, "error-pago");
+    }
+
+    // respuesta al usuario
+    if (todoBien == true) {
+        let texto = "Datos validados correctamente, " + nombre + ".";
+
+        if (carrito.length > 0) {
+            texto = texto + " Tu pedido tiene " + carrito.length + " camiseta(s).";
+        }
+        if (checkNotificaciones.checked) {
+            texto = texto + " Activaste las notificaciones.";
+        }
+
+        // error del usuario
+
+        mensajeFormulario.textContent = texto;
+        mensajeFormulario.style.color = "#a6c1f0";
+    } else {
+        mensajeFormulario.textContent = "Revisa los campos marcados en rojo";
+        mensajeFormulario.style.color = "#ff7b7b";
+    }
+}
+
+formulario.addEventListener("submit", validarFormulario);
