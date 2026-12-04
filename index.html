@@ -8,7 +8,7 @@
     <meta name="darkreader-lock">
     <meta name="description" content="Tienda deportiva de camisetas de futbol. Mira nuestro catalogo y encuentra tu camiseta favorita">
     <title>SK - Tienda Deportiva</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -55,17 +55,17 @@
                 <h3><span class="flecha">&rarr;</span> Nuestro catalogo de hoy:</h3>
 
                 <div class="tarjetas">
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-eclipse">
                         <img src="assets/img/eclipse.png" alt="Camiseta Eclipse negra con rojo">
                         <h4>Eclipse</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-forest">
                         <img src="assets/img/forest.png" alt="Camiseta Forest crema con verde">
                         <h4>Forest</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-phantom">
                         <img src="assets/img/phantom.png" alt="Camiseta Phantom blanca con negro">
                         <h4>Phantom</h4>
                     </article>
@@ -81,47 +81,47 @@
 
             <div class="caja-catalogo">
                 <div class="grid-catalogo">
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-eclipse">
                         <img src="assets/img/eclipse.png" alt="Camiseta Eclipse negra con rojo">
                         <h4>Eclipse</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-tricolor">
                         <img src="assets/img/tricolor.png" alt="Camiseta Tricolor roja con amarillo y azul">
                         <h4>Tricolor</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-black">
                         <img src="assets/img/black.png" alt="Camiseta Black con franjas negras y blancas">
                         <h4>Black</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-flame">
                         <img src="assets/img/flame.png" alt="Camiseta Flame azul oscuro">
                         <h4>Flame</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-venom">
                         <img src="assets/img/venom.png" alt="Camiseta Venom negra con lineas grises">
                         <h4>Venom</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-forest">
                         <img src="assets/img/forest.png" alt="Camiseta Forest crema con verde">
                         <h4>Forest</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-phantom">
                         <img src="assets/img/phantom.png" alt="Camiseta Phantom blanca con negro">
                         <h4>Phantom</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-navy">
                         <img src="assets/img/navy.png" alt="Camiseta Navy blanca con mangas azul marino">
                         <h4>Navy</h4>
                     </article>
 
-                    <article class="tarjeta">
+                    <article class="tarjeta" data-detalle="detalle-verdant">
                         <img src="assets/img/verdant.png" alt="Camiseta Verdant con franjas verdes y blancas">
                         <h4>Verdant</h4>
                     </article>
@@ -130,6 +130,133 @@
 
             <p class="texto-final">Mira sin compromiso</p>
         </section>
+
+        <!-- DETALLES DE CADA CAMISETA (escondidos, el javascript los muestra) -->
+        <!-- 2.1 Eclipse -->
+        <div id="detalle-eclipse" class="detalle">
+            <article class="detalle-caja">
+                <button class="btn-volver">&larr;</button>
+                <img src="assets/img/eclipse.png" alt="Camiseta Eclipse negra con rojo">
+                <h3>Eclipse</h3>
+                <p class="descripcion">Conjunto negro con líneas rojas verticales, un diseño moderno y elegante para destacar en la cancha.</p>
+                <div class="detalle-abajo">
+                    <p class="precio">$50.000</p>
+                    <button class="btn-agregar"><span>+</span> Agregalo</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- 2.2 Tricolor -->
+        <div id="detalle-tricolor" class="detalle">
+            <article class="detalle-caja">
+                <button class="btn-volver">&larr;</button>
+                <img src="assets/img/tricolor.png" alt="Camiseta Tricolor roja con amarillo y azul">
+                <h3>Tricolor</h3>
+                <p class="descripcion">Camiseta roja con detalles amarillos y azules, acompañada de pantaloneta negra con franjas tricolores, ideal para lucir los colores de la tricolor.</p>
+                <div class="detalle-abajo">
+                    <p class="precio">$50.000</p>
+                    <button class="btn-agregar"><span>+</span> Agregalo</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- 2.3 Black -->
+        <div id="detalle-black" class="detalle">
+            <article class="detalle-caja">
+                <button class="btn-volver">&larr;</button>
+                <img src="assets/img/black.png" alt="Camiseta Black con franjas negras y blancas">
+                <h3>Black</h3>
+                <p class="descripcion">Conjunto con franjas verticales negras y blancas, acompañado de detalles amarillos que le dan un toque clásico y elegante.</p>
+                <div class="detalle-abajo">
+                    <p class="precio">$50.000</p>
+                    <button class="btn-agregar"><span>+</span> Agregalo</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- 2.4 Flame -->
+        <div id="detalle-flame" class="detalle">
+            <article class="detalle-caja">
+                <button class="btn-volver">&larr;</button>
+                <img src="assets/img/flame.png" alt="Camiseta Flame azul oscuro">
+                <h3>Flame</h3>
+                <p class="descripcion">Uniforme azul oscuro con estampados abstractos en tonos azules, un diseño dinámico y deportivo para quienes buscan destacar.</p>
+                <div class="detalle-abajo">
+                    <p class="precio">$50.000</p>
+                    <button class="btn-agregar"><span>+</span> Agregalo</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- 2.5 Venom -->
+        <div id="detalle-venom" class="detalle">
+            <article class="detalle-caja">
+                <button class="btn-volver">&larr;</button>
+                <img src="assets/img/venom.png" alt="Camiseta Venom negra con lineas grises">
+                <h3>Venom</h3>
+                <p class="descripcion">Conjunto negro con líneas grises en forma de V y detalles rojos y verdes, un estilo sobrio y moderno.</p>
+                <div class="detalle-abajo">
+                    <p class="precio">$50.000</p>
+                    <button class="btn-agregar"><span>+</span> Agregalo</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- 2.6 Forest -->
+        <div id="detalle-forest" class="detalle">
+            <article class="detalle-caja">
+                <button class="btn-volver">&larr;</button>
+                <img src="assets/img/forest.png" alt="Camiseta Forest crema con verde">
+                <h3>Forest</h3>
+                <p class="descripcion">Camiseta color crema con mangas verdes y detalles negros, combinada con pantaloneta negra, un diseño fresco y diferente.</p>
+                <div class="detalle-abajo">
+                    <p class="precio">$50.000</p>
+                    <button class="btn-agregar"><span>+</span> Agregalo</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- 2.7 Phantom -->
+        <div id="detalle-phantom" class="detalle">
+            <article class="detalle-caja">
+                <button class="btn-volver">&larr;</button>
+                <img src="assets/img/phantom.png" alt="Camiseta Phantom blanca con negro">
+                <h3>Phantom</h3>
+                <p class="descripcion">Conjunto blanco con mangas negras y líneas verticales en el frente, ideal para un estilo deportivo y llamativo.</p>
+                <div class="detalle-abajo">
+                    <p class="precio">$50.000</p>
+                    <button class="btn-agregar"><span>+</span> Agregalo</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- 2.8 Navy -->
+        <div id="detalle-navy" class="detalle">
+            <article class="detalle-caja">
+                <button class="btn-volver">&larr;</button>
+                <img src="assets/img/navy.png" alt="Camiseta Navy blanca con mangas azul marino">
+                <h3>Navy</h3>
+                <p class="descripcion">Uniforme blanco con detalles negros y mangas azul marino, una combinación que destaca por sus contrastes.</p>
+                <div class="detalle-abajo">
+                    <p class="precio">$50.000</p>
+                    <button class="btn-agregar"><span>+</span> Agregalo</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- 2.9 Verdant -->
+        <div id="detalle-verdant" class="detalle">
+            <article class="detalle-caja">
+                <button class="btn-volver">&larr;</button>
+                <img src="assets/img/verdant.png" alt="Camiseta Verdant con franjas verdes y blancas">
+                <h3>Verdant</h3>
+                <p class="descripcion">Uniforme negro con franjas blancas y verdes, una combinación que destaca por su sencillez.</p>
+                <div class="detalle-abajo">
+                    <p class="precio">$50.000</p>
+                    <button class="btn-agregar"><span>+</span> Agregalo</button>
+                </div>
+            </article>
+        </div>
 
         <!-- las demas secciones van aqui -->
     </main>

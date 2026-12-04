@@ -1,4 +1,4 @@
-/* ESTILOS TIENDA SK */
+/* ===== ESTILOS TIENDA SK ===== */
 /* colores del figma:
    fondo #1d241b, verde #6c8b47, verde caja #344525,
    azul tarjetas #a6c1f0, header #191b18, barra #0c0f09 */
@@ -255,6 +255,108 @@ header {
     padding: 29px 0;
 }
 
+/* ---------- DETALLE DE CADA CAMISETA ---------- */
+/* fondo oscuro que tapa la pagina */
+.detalle {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(29, 36, 27, 0.95);
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+}
+
+/* esta clase la pone el javascript para mostrarlo */
+.detalle.mostrar {
+    display: flex;
+}
+
+.detalle-caja {
+    background-color: #8197b9;
+    color: #000000;
+    width: 357px;
+    max-width: 100%;
+    border-radius: 30px;
+    padding: 17px 15px 20px 15px;
+    text-align: center;
+    position: relative;
+    animation: aparecer 0.4s;
+}
+
+.detalle-caja img {
+    width: 242px;
+    height: 205px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.btn-volver {
+    position: absolute;
+    top: 25px;
+    left: 8px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 50px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.detalle-caja h3 {
+    font-size: 48px;
+    line-height: 1.2;
+}
+
+.descripcion {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.detalle-abajo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px 0 16px;
+}
+
+.precio {
+    font-size: 40px;
+}
+
+.btn-agregar {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    width: 140px;
+    height: 58px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-agregar span {
+    display: block;
+    font-size: 32px;
+    line-height: 0.8;
+}
+
+.btn-agregar:hover {
+    background-color: #6c8b47;
+}
+
+.btn-agregar:focus,
+.btn-volver:focus {
+    outline: 2px solid #ffffff;
+}
+
 /* ---------- BARRA DE ABAJO ---------- */
 .barra-abajo {
     position: fixed;
@@ -282,6 +384,17 @@ header {
     }
     to {
         transform: translateX(0);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
