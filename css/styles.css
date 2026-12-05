@@ -191,6 +191,7 @@ header {
     transform: scale(1.05);
 }
 
+.tarjeta h3,
 .tarjeta h4 {
     font-size: 24px;
     margin-top: 10px;
@@ -472,7 +473,9 @@ header {
     flex: 1;
 }
 
-.opcion h3 {
+.opcion h3,
+.opcion-label {
+    display: block;
     font-size: 32px;
     line-height: 41px;
 }
@@ -546,6 +549,99 @@ header {
     font-size: 16px;
     text-align: center;
     margin-top: 15px;
+}
+
+/* ---------- SECCION CONFIGURACION ---------- */
+.configuracion {
+    padding-top: 9px;
+    padding-bottom: 120px;
+}
+
+.lista-ajustes {
+    padding: 35px 10px 0 5px;
+}
+
+.ajuste {
+    margin-bottom: 25px;
+}
+
+/* el titulo es un boton para poder abrirlo y cerrarlo */
+.ajuste-titulo {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.ajuste-titulo:hover {
+    color: #a6c1f0;
+}
+
+.ajuste-titulo:focus {
+    outline: 2px solid #6c8b47;
+}
+
+.ajuste-flecha {
+    font-size: 44px;
+    width: 46px;
+    transition: transform 0.3s;
+}
+
+/* el contenido esta escondido */
+.ajuste-contenido {
+    display: none;
+    margin: 8px 0 0 61px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.ajuste-contenido p {
+    margin-bottom: 8px;
+}
+
+/* esta clase la pone el javascript al abrir un ajuste */
+.ajuste.abierto .ajuste-contenido {
+    display: block;
+}
+
+.ajuste.abierto .ajuste-flecha {
+    transform: rotate(90deg);
+}
+
+.btn-ajuste {
+    background-color: #6c8b47;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-ajuste:hover {
+    background-color: #5a7a3a;
+}
+
+.btn-ajuste:focus {
+    outline: 2px solid #ffffff;
+}
+
+.mensaje-ajustes {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    text-align: center;
+    color: #a6c1f0;
 }
 
 /* ---------- DETALLE DE CADA CAMISETA ---------- */
@@ -648,6 +744,15 @@ header {
 .btn-agregar:focus,
 .btn-volver:focus {
     outline: 2px solid #ffffff;
+}
+
+/* ---------- PIE DE PAGINA ---------- */
+.pie {
+    background-color: #191b18;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 20px 10px 95px 10px;
 }
 
 /* ---------- BARRA DE ABAJO ---------- */
@@ -753,7 +858,8 @@ header {
         padding: 40px;
     }
 
-    .formulario {
+    .formulario,
+    .lista-ajustes {
         max-width: 700px;
         margin: 0 auto;
     }

@@ -34,6 +34,7 @@
                 <li><a href="#catalogo">Catalogo</a></li>
                 <li><a href="#carrito">Carrito</a></li>
                 <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#configuracion">Configuracion</a></li>
             </ul>
         </nav>
     </header>
@@ -83,47 +84,47 @@
                 <div class="grid-catalogo">
                     <article class="tarjeta" data-detalle="detalle-eclipse">
                         <img src="assets/img/eclipse.png" alt="Camiseta Eclipse negra con rojo">
-                        <h4>Eclipse</h4>
+                        <h3>Eclipse</h3>
                     </article>
 
                     <article class="tarjeta" data-detalle="detalle-tricolor">
                         <img src="assets/img/tricolor.png" alt="Camiseta Tricolor roja con amarillo y azul">
-                        <h4>Tricolor</h4>
+                        <h3>Tricolor</h3>
                     </article>
 
                     <article class="tarjeta" data-detalle="detalle-black">
                         <img src="assets/img/black.png" alt="Camiseta Black con franjas negras y blancas">
-                        <h4>Black</h4>
+                        <h3>Black</h3>
                     </article>
 
                     <article class="tarjeta" data-detalle="detalle-flame">
                         <img src="assets/img/flame.png" alt="Camiseta Flame azul oscuro">
-                        <h4>Flame</h4>
+                        <h3>Flame</h3>
                     </article>
 
                     <article class="tarjeta" data-detalle="detalle-venom">
                         <img src="assets/img/venom.png" alt="Camiseta Venom negra con lineas grises">
-                        <h4>Venom</h4>
+                        <h3>Venom</h3>
                     </article>
 
                     <article class="tarjeta" data-detalle="detalle-forest">
                         <img src="assets/img/forest.png" alt="Camiseta Forest crema con verde">
-                        <h4>Forest</h4>
+                        <h3>Forest</h3>
                     </article>
 
                     <article class="tarjeta" data-detalle="detalle-phantom">
                         <img src="assets/img/phantom.png" alt="Camiseta Phantom blanca con negro">
-                        <h4>Phantom</h4>
+                        <h3>Phantom</h3>
                     </article>
 
                     <article class="tarjeta" data-detalle="detalle-navy">
                         <img src="assets/img/navy.png" alt="Camiseta Navy blanca con mangas azul marino">
-                        <h4>Navy</h4>
+                        <h3>Navy</h3>
                     </article>
 
                     <article class="tarjeta" data-detalle="detalle-verdant">
                         <img src="assets/img/verdant.png" alt="Camiseta Verdant con franjas verdes y blancas">
-                        <h4>Verdant</h4>
+                        <h3>Verdant</h3>
                     </article>
                 </div>
             </div>
@@ -183,7 +184,7 @@
                 <div class="opcion">
                     <img src="assets/img/icono-direccion.png" alt="">
                     <div class="opcion-contenido">
-                        <label for="direccion"><h3>Mis direcciones</h3></label>
+                        <label for="direccion" class="opcion-label">Mis direcciones</label>
                         <input type="text" id="direccion" placeholder="Ej: Calle 10 # 5-20, Ocaña">
                         <small id="error-direccion" class="error"></small>
                     </div>
@@ -192,7 +193,7 @@
                 <div class="opcion">
                     <img src="assets/img/icono-pago.png" alt="">
                     <div class="opcion-contenido">
-                        <label for="pago"><h3>Metodos de pago</h3></label>
+                        <label for="pago" class="opcion-label">Metodos de pago</label>
                         <select id="pago">
                             <option value="">Selecciona uno</option>
                             <option value="efectivo">Efectivo contra entrega</option>
@@ -217,7 +218,7 @@
                 <div class="opcion">
                     <img src="assets/img/icono-ayuda.png" alt="">
                     <div class="opcion-contenido">
-                        <label for="mensaje"><h3>Ayuda/contacto</h3></label>
+                        <label for="mensaje" class="opcion-label">Ayuda/contacto</label>
                         <textarea id="mensaje" rows="3" placeholder="Escribenos tu duda o comentario (opcional)"></textarea>
                     </div>
                 </div>
@@ -225,6 +226,52 @@
                 <button type="submit" class="boton btn-guardar">Guardar datos</button>
                 <p id="mensaje-formulario" class="mensaje-formulario"></p>
             </form>
+        </section>
+
+        <!-- SECCION 5: CONFIGURACION -->
+        <section id="configuracion" class="configuracion">
+            <h2 class="titulo-seccion">Configuracion:</h2>
+
+            <div class="lista-ajustes">
+                <div class="ajuste">
+                    <button class="ajuste-titulo"><span class="ajuste-flecha">&rarr;</span> Acerca de esta aplicacion</button>
+                    <div class="ajuste-contenido">
+                        <p>Empresa con sede en Ocaña, especializada en la confección de uniformes deportivos mediante la técnica de estampado por transferencia térmica, con diseños exclusivos adaptados a las preferencias de cada cliente.
+
+Nos distinguimos por nuestra seriedad y por la alta calidad de los materiales empleados en la fabricación de nuestros uniformes.
+
+¡Visítenos; será un placer atenderle!</p>
+                    </div>
+                </div>
+
+                <div class="ajuste">
+                    <button class="ajuste-titulo"><span class="ajuste-flecha">&rarr;</span> Terminos y politicas</button>
+                    <div class="ajuste-contenido">
+                        <p><strong>Precios:</strong> cada conjunto (camiseta y pantaloneta) cuesta $50.000.</p>
+                        <p><strong>Pedidos:</strong> el pedido se confirma cuando te contactamos con los datos de tu perfil.</p>
+                        <p><strong>Cambios:</strong> puedes cambiar la talla si la prenda no ha sido usada.</p>
+                        <p><strong>Datos:</strong> esta pagina no guarda ni envia tu informacion a ningun servidor.</p>
+                    </div>
+                </div>
+
+                <div class="ajuste">
+                    <button class="ajuste-titulo"><span class="ajuste-flecha">&rarr;</span> Cambiar cuenta</button>
+                    <div class="ajuste-contenido">
+                        <p>Borra los datos del perfil para que otra persona pueda escribir los suyos. El carrito no se borra.</p>
+                        <button id="btn-limpiar" class="btn-ajuste">Borrar datos del perfil</button>
+                    </div>
+                </div>
+
+                <div class="ajuste">
+                    <button class="ajuste-titulo"><span class="ajuste-flecha">&rarr;</span> Cerrar sesion</button>
+                    <div class="ajuste-contenido">
+                        <p>Borra los datos del perfil y vacia el carrito.</p>
+                        <button id="btn-salir" class="btn-ajuste">Cerrar sesion</button>
+                    </div>
+                </div>
+            </div>
+
+            <p id="mensaje-ajustes" class="mensaje-ajustes"></p>
         </section>
 
         <!-- DETALLES DE CADA CAMISETA (escondidos, el javascript los muestra) -->
@@ -356,6 +403,12 @@
 
         <!-- las demas secciones van aqui -->
     </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="pie">
+        <p>SK - Tienda Deportiva &copy; 2026</p>
+        <p>Proyecto final de desarrollo web - UFPSO</p>
+    </footer>
 
     <!-- BARRA DE ABAJO -->
     <nav class="barra-abajo">

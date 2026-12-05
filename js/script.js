@@ -269,7 +269,8 @@ function validarFormulario(evento) {
             texto = texto + " Activaste las notificaciones.";
         }
 
-        // error del usuario
+        // la pagina no tiene servidor, asi que no se envia nada de verdad
+        texto = texto + " (Esta pagina es una demostracion: la informacion no se envia a ningun servidor)";
 
         mensajeFormulario.textContent = texto;
         mensajeFormulario.style.color = "#a6c1f0";
@@ -280,3 +281,50 @@ function validarFormulario(evento) {
 }
 
 formulario.addEventListener("submit", validarFormulario);
+
+
+// ===================================
+// 5. CONFIGURACION (opciones desplegables)
+// ===================================
+const titulosAjustes = document.querySelectorAll(".ajuste-titulo");
+const btnLimpiar = document.getElementById("btn-limpiar");
+const btnSalir = document.getElementById("btn-salir");
+const mensajeAjustes = document.getElementById("mensaje-ajustes");
+
+// cada titulo abre o cierra su contenido
+for (let i = 0; i < titulosAjustes.length; i++) {
+    titulosAjustes[i].addEventListener("click", function () {
+        let ajuste = titulosAjustes[i].parentElement;
+        ajuste.classList.toggle("abierto");
+    });
+}
+
+// deja el formulario del perfil vacio y sin errores
+function limpiarPerfil() {
+    formulario.reset();
+    mensajeFormulario.textContent = "";
+
+    const errores = document.querySelectorAll(".error");
+    for (let i = 0; i < errores.length; i++) {
+        errores[i].textContent = "";
+    }
+
+    const camposMal = document.querySelectorAll(".campo-mal");
+    for (let i = 0; i < camposMal.length; i++) {
+        camposMal[i].classList.remove("campo-mal");
+    }
+}
+
+// cambiar cuenta: solo borra los datos del perfil
+btnLimpiar.addEventListener("click", function () {
+    limpiarPerfil();
+    mensajeAjustes.textContent = "Se borraron los datos del perfil";
+});
+
+// cerrar sesion: borra el perfil y vacia el carrito
+btnSalir.addEventListener("click", function () {
+    limpiarPerfil();
+    carrito = [];
+    mostrarCarrito();
+    mensajeAjustes.textContent = "Cerraste sesion: se borro el perfil y el carrito quedo vacio";
+});
